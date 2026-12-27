@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dtw2qfne0cp1l"]
+
+[ext_resource type="Script" uid="uid://c2iyn7fgsw4nc" path="res://cursed_object.gd" id="1_pib15"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tahcc"]
+size = Vector2(40, 40)
+
+[node name="cursedObject" type="RigidBody2D" unique_id=1378844658]
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_pib15")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=77299207]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.32565245, 0.046990298, 0.13868517, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=83708168]
+shape = SubResource("RectangleShape2D_tahcc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://duidtkiyqfi1a"]
+
+[node name="FallingPlatform" type="AnimatableBody2D" unique_id=1428786463]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1700140380]

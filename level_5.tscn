@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://cm13ccdcjwitd"]
+
+[ext_resource type="PackedScene" uid="uid://dvw7hhmurfseg" path="res://player.tscn" id="1_tac4s"]
+[ext_resource type="PackedScene" uid="uid://dtw2qfne0cp1l" path="res://cursed_object.tscn" id="2_qhsfq"]
+[ext_resource type="PackedScene" uid="uid://dx6smcm1gur8p" path="res://wind_tunnel.tscn" id="3_cp4ax"]
+[ext_resource type="PackedScene" uid="uid://c756xklldefvr" path="res://rhytm_block.tscn" id="4_qhsfq"]
+[ext_resource type="Script" uid="uid://byu1jqtcmwuo0" path="res://rythm_path.gd" id="5_kcwpe"]
+[ext_resource type="PackedScene" uid="uid://cw8vvh80iwoku" path="res://portal.tscn" id="6_j6qfn"]
+[ext_resource type="PackedScene" uid="uid://baw5fa30h7tvs" path="res://moving_platform.tscn" id="7_2etst"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihfcg"]
+size = Vector2(1378.75, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vw43l"]
+size = Vector2(597.5, 37.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jiqp1"]
+size = Vector2(155.5, 20)
+
+[node name="Level5" type="Node2D" unique_id=1475746236]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1174101914]
+
+[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=5239106]
+offset_top = 600.0
+offset_right = 1431.0
+offset_bottom = 650.0
+color = Color(0.427493, 0.42749307, 0.42749307, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1588108570]
+position = Vector2(693.375, 625)
+shape = SubResource("RectangleShape2D_ihfcg")
+
+[node name="player" parent="." unique_id=831675153 instance=ExtResource("1_tac4s")]
+position = Vector2(150, 500)
+
+[node name="Apple" parent="." unique_id=139726353 instance=ExtResource("2_qhsfq")]
+position = Vector2(1127, 103)
+freeze = true
+is_food = true
+
+[node name="WindTunnel" parent="." unique_id=1443223801 instance=ExtResource("3_cp4ax")]
+position = Vector2(258, 589)
+
+[node name="WindTunnel2" parent="." unique_id=637495937 instance=ExtResource("3_cp4ax")]
+position = Vector2(710, 660)
+
+[node name="RhytmBlock1" parent="." unique_id=1424806722 instance=ExtResource("4_qhsfq")]
+position = Vector2(358, 451)
+
+[node name="RhytmBlock2" parent="." unique_id=1218032877 instance=ExtResource("4_qhsfq")]
+position = Vector2(492, 398)
+
+[node name="RhytmBlock3" parent="." unique_id=1565287646 instance=ExtResource("4_qhsfq")]
+position = Vector2(110, 104)
+
+[node name="RhytmBlock4" parent="." unique_id=1039602472 instance=ExtResource("4_qhsfq")]
+position = Vector2(291, 151)
+
+[node name="RythmPath" type="Node" parent="." unique_id=354500994 node_paths=PackedStringArray("blocks")]
+script = ExtResource("5_kcwpe")
+blocks = [NodePath("../RhytmBlock1"), NodePath("../RhytmBlock2"), NodePath("../RhytmBlock3"), NodePath("../RhytmBlock4")]
+
+[node name="Timer" type="Timer" parent="RythmPath" unique_id=934621175]
+wait_time = 1.2
+autostart = true
+
+[node name="entrance" parent="." unique_id=535933093 node_paths=PackedStringArray("target_portal") instance=ExtResource("6_j6qfn")]
+position = Vector2(562, 354)
+target_portal = NodePath("../exit")
+launch_velocity = Vector2(-300, -450)
+
+[node name="entrance1" parent="." unique_id=225247919 node_paths=PackedStringArray("target_portal") instance=ExtResource("6_j6qfn")]
+position = Vector2(551, 165)
+target_portal = NodePath("../exit1")
+launch_velocity = Vector2(-300, -450)
+
+[node name="exit" parent="." unique_id=113064316 node_paths=PackedStringArray("target_portal") instance=ExtResource("6_j6qfn")]
+position = Vector2(70, 61)
+target_portal = NodePath("../entrance")
+
+[node name="exit1" parent="." unique_id=568192107 node_paths=PackedStringArray("target_portal") instance=ExtResource("6_j6qfn")]
+position = Vector2(675, 46)
+target_portal = NodePath("../entrance1")
+
+[node name="MovingPlatform" parent="." unique_id=1010645985 instance=ExtResource("7_2etst")]
+position = Vector2(489, 281)
+
+[node name="MovingPlatform2" parent="." unique_id=1024190233 instance=ExtResource("7_2etst")]
+position = Vector2(856, 564)
+
+[node name="MovingPlatform3" parent="." unique_id=600675952 instance=ExtResource("7_2etst")]
+position = Vector2(1070, 441)
+
+[node name="MovingPlatform4" parent="." unique_id=1879761461 instance=ExtResource("7_2etst")]
+position = Vector2(928, 295)
+
+[node name="Wall1" type="StaticBody2D" parent="." unique_id=1255232401]
+position = Vector2(820, 250)
+
+[node name="ColorRect" type="ColorRect" parent="Wall1" unique_id=281648105]
+offset_left = -178.66661
+offset_top = -249.66667
+offset_right = 421.49933
+offset_bottom = -209.00847
+rotation = 1.5707964
+color = Color(0.422371, 0.422371, 0.422371, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall1" unique_id=130798484]
+position = Vector2(-199.875, 50.75)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_vw43l")
+
+[node name="Platform1" type="StaticBody2D" parent="." unique_id=1225874270]
+position = Vector2(820, 250)
+
+[node name="ColorRect" type="ColorRect" parent="Platform1" unique_id=334096327]
+offset_left = 173.0
+offset_top = -127.0
+offset_right = 328.0
+offset_bottom = -107.0
+color = Color(0.422371, 0.422371, 0.422371, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=915657739]
+position = Vector2(250, -116)
+shape = SubResource("RectangleShape2D_jiqp1")

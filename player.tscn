@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dvw7hhmurfseg"]
+
+[ext_resource type="Script" uid="uid://cuyf85iw43836" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ql4s"]
+size = Vector2(38, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(40, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(18, 18)
+
+[node name="Player" type="CharacterBody2D" unique_id=831675153]
+script = ExtResource("1_4flbx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1243329367]
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = 30.0
+color = Color(0.17497584, 0.21406168, 0.92555237, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1981368534]
+shape = SubResource("RectangleShape2D_2ql4s")
+
+[node name="TouchArea" type="Area2D" parent="." unique_id=119997986]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TouchArea" unique_id=264446739]
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="MouthArea" type="Area2D" parent="." unique_id=2113730584]
+
+[node name="ColorRect" type="ColorRect" parent="MouthArea" unique_id=514190477]
+offset_left = 16.0
+offset_top = -19.0
+offset_right = 32.0
+offset_bottom = -3.0
+color = Color(0.95980734, 0.51395357, 0.6946597, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouthArea" unique_id=426733497]
+position = Vector2(24, -11)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[connection signal="body_entered" from="TouchArea" to="." method="_on_touch_area_body_entered"]
+[connection signal="body_entered" from="MouthArea" to="." method="_on_mouth_area_body_entered"]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dx6smcm1gur8p"]
+
+[ext_resource type="Script" uid="uid://6ai1n5qii08v" path="res://wind_tunnel.gd" id="1_3gth7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edxur"]
+size = Vector2(80, 250)
+
+[node name="WindTunnel" type="Area2D" unique_id=1443223801]
+script = ExtResource("1_3gth7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=857312965]
+offset_left = -40.0
+offset_top = -125.0
+offset_right = 40.0
+offset_bottom = 125.0
+color = Color(0.75686276, 0.8352941, 0.9098039, 0.5647059)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=907204529]
+shape = SubResource("RectangleShape2D_edxur")

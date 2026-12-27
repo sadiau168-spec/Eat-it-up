@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cn7uh4u6rl16h"]
+
+[ext_resource type="Script" uid="uid://cklshe1hh0yyu" path="res://mascot.gd" id="1_ismxd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ll722"]
+size = Vector2(40, 60)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ismxd"]
+radius = 80.0
+
+[node name="Mascot" type="StaticBody2D" unique_id=453129658 groups=["no_gold"]]
+script = ExtResource("1_ismxd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1192472892]
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = 30.0
+color = Color(0.9915063, 0.4760263, 0.99999994, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=306953288]
+shape = SubResource("RectangleShape2D_ll722")
+
+[node name="Label" type="Label" parent="." unique_id=1897726860]
+offset_left = -110.0
+offset_top = -85.0
+offset_right = 110.0
+offset_bottom = -35.0
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TalkArea" type="Area2D" parent="." unique_id=610190114]
+
+[node name="Mouth" type="ColorRect" parent="TalkArea" unique_id=118964185]
+offset_left = 12.0
+offset_top = -20.0
+offset_right = 32.0
+color = Color(0.99607843, 0.6156863, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TalkArea" unique_id=551854235]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_ismxd")
+debug_color = Color(0.99607843, 0.6156863, 1, 0)

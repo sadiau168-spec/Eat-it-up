@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cw8vvh80iwoku"]
+
+[ext_resource type="Script" uid="uid://3wou6f0f8827" path="res://portal.gd" id="1_0r486"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ef3v5"]
+size = Vector2(32, 64)
+
+[node name="Portal" type="Area2D" unique_id=535933093]
+script = ExtResource("1_0r486")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=99056658]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+offset_bottom = 32.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=280093086]
+shape = SubResource("RectangleShape2D_ef3v5")

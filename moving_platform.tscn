@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://baw5fa30h7tvs"]
+
+[ext_resource type="Script" uid="uid://cp772eaf7ftgy" path="res://moving_platform.gd" id="1_q06lf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrpga"]
+size = Vector2(160, 24)
+
+[node name="MovingPlatform" type="Node2D" unique_id=1010645985]
+script = ExtResource("1_q06lf")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1555024790]
+
+[node name="ColorRect" type="ColorRect" parent="AnimatableBody2D" unique_id=1116791994]
+offset_left = -80.0
+offset_top = -12.0
+offset_right = 80.0
+offset_bottom = 12.0
+color = Color(0.42352942, 0.42352942, 0.42352942, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=98493191]
+shape = SubResource("RectangleShape2D_hrpga")

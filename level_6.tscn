@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cfqx8k15k8irr"]
+
+[ext_resource type="PackedScene" uid="uid://dvw7hhmurfseg" path="res://player.tscn" id="1_ixf42"]
+[ext_resource type="PackedScene" uid="uid://dtw2qfne0cp1l" path="res://cursed_object.tscn" id="2_brkdw"]
+[ext_resource type="PackedScene" uid="uid://cn7uh4u6rl16h" path="res://mascot.tscn" id="3_gvcbt"]
+[ext_resource type="PackedScene" uid="uid://baw5fa30h7tvs" path="res://moving_platform.tscn" id="4_ugxsx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihfcg"]
+size = Vector2(1378.75, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxwl1"]
+size = Vector2(155.5, 20)
+
+[node name="Level5" type="Node2D" unique_id=1475746236]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1174101914]
+
+[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=5239106]
+offset_top = 600.0
+offset_right = 1431.0
+offset_bottom = 650.0
+color = Color(0.427493, 0.42749307, 0.42749307, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1588108570]
+position = Vector2(693.375, 625)
+shape = SubResource("RectangleShape2D_ihfcg")
+
+[node name="player" parent="." unique_id=831675153 instance=ExtResource("1_ixf42")]
+position = Vector2(298, 518)
+
+[node name="Apple" parent="." unique_id=139726353 instance=ExtResource("2_brkdw")]
+position = Vector2(795, 323)
+freeze = true
+is_food = true
+
+[node name="MascotSpot" type="Marker2D" parent="." unique_id=871834815]
+position = Vector2(946, 581)
+
+[node name="Mascot" parent="." unique_id=453129658 node_paths=PackedStringArray("walk_target") instance=ExtResource("3_gvcbt")]
+position = Vector2(74, 570)
+walk_target = NodePath("../MascotSpot")
+
+[node name="MovingPlatform3" parent="." unique_id=1010645985 instance=ExtResource("4_ugxsx")]
+position = Vector2(1056, 515)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1802335438]
+offset_left = 772.0
+offset_top = 342.0
+offset_right = 927.0
+offset_bottom = 362.0
+color = Color(0.422371, 0.422371, 0.422371, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=119057753]
+position = Vector2(849, 352)
+shape = SubResource("RectangleShape2D_yxwl1")
